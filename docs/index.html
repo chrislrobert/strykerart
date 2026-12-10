@@ -2909,7 +2909,7 @@ document.addEventListener('fullscreenchange', () => { if (!document.fullscreenEl
 // ------------------------------------------------------------ boot --------
 buildRail();
 $('btnUndo').disabled = true;
-let start = 'DIBB';
+let start = (document.querySelector('#rail .thumb') || {}).dataset?.id || 'DIBH';   // first piece in the gallery
 try { const l = localStorage.getItem('stryker.last'); if (l && PR.byId[l]) start = l; } catch (e) { /* none */ }
 select(start, false);
 S.history = []; $('btnUndo').disabled = true;
