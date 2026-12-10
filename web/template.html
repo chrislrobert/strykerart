@@ -73,6 +73,7 @@
           <option value="1280x854">3:2 photo print</option>
           <option value="1280x1280">Square</option>
           <option value="1280x1600">Portrait 4:5</option>
+          <option value="1280x1707">Portrait 3:4</option>
         </select>
       </label>
       <label class="fld"><span>Save resolution</span>
@@ -82,6 +83,16 @@
           <option value="3">3× (print, ~13 in at 300 dpi)</option>
           <option value="4">4× (big print)</option>
           <option value="6" class="big">6× (poster)</option>
+          <optgroup label="Fracture prints, 300 dpi (sets the shape)">
+            <option value="fx:4320:3240:1280x960">Medium 14.4 × 10.8 in, landscape</option>
+            <option value="fx:3240:4320:1280x1707">Medium 10.8 × 14.4 in, portrait</option>
+            <option value="fx:3300:3300:1280x1280">Medium square 11 × 11 in</option>
+            <option value="fx:6240:4680:1280x960" class="big">Large 20.8 × 15.6 in, landscape</option>
+            <option value="fx:4680:6240:1280x1707" class="big">Large 15.6 × 20.8 in, portrait</option>
+            <option value="fx:6900:6900:1280x1280" class="big">Large square 23 × 23 in</option>
+            <option value="fx:8640:6480:1280x960" class="big">Extra large 28.8 × 21.6 in, landscape</option>
+            <option value="fx:6480:8640:1280x1707" class="big">Extra large 21.6 × 28.8 in, portrait</option>
+          </optgroup>
         </select>
       </label>
       <p class="hint" id="resHint"></p>

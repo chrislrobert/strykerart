@@ -338,8 +338,16 @@ $('panel').addEventListener('change', (e) => {
   if (el.id === 'c_src') { pushHistory(); S.col.src = el.value; colourChanged(); }
   else if (el.id === 'c_rev') { pushHistory(); S.col.reverse = el.checked; colourChanged(); }
   else if (el.id === 'chkHandles') { S.handles = el.checked; drawHandles(); }
-  else if (el.id === 'selShape') { pushHistory(); S.shape = el.value; render(); }
-  else if (el.id === 'selRes') resHint();
+  else if (el.id === 'selShape') {
+    pushHistory(); S.shape = el.value;
+    const r = $('selRes').value; if (r.startsWith('fx:') && r.split(':')[3] !== S.shape) $('selRes').value = '2';
+    render(); resHint();
+  }
+  else if (el.id === 'selRes') {
+    const v = el.value;
+    if (v.startsWith('fx:') && v.split(':')[3] !== S.shape) { pushHistory(); S.shape = v.split(':')[3]; $('selShape').value = S.shape; render(); }
+    resHint();
+  }
   gesture = false;
 });
 $('panel').addEventListener('click', (e) => {
@@ -552,10 +560,16 @@ new ResizeObserver(() => drawHandles()).observe($('frame'));
 let downloads = null;
 if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { downloads = d; resHint(); }).catch(() => {});
 const inArtifact = () => !!(window.claude && window.claude.use);
+/** output size of a save: k× the shape, or a Fracture print's exact pixels */
+function saveSize() {
+  const v = $('selRes').value, [nw, nh] = dims();
+  if (v.startsWith('fx:')) { const [, w, h] = v.split(':'); return { W: +w, H: +h, k: +w / nw }; }
+  return { W: nw * +v, H: nh * +v, k: +v };
+}
 function resHint() {
-  const k = +$('selRes').value, [nw, nh] = dims();
-  const slow = S.prog && S.prog.kind === 'rgb' ? ' The 3-D pieces take a while at large sizes.' : '';
-  $('resHint').textContent = `${nw * k} × ${nh * k} pixels.${slow}`;
+  const z = saveSize();
+  const slow = S.prog && S.prog.kind === 'rgb' ? ' The 3-D pieces take a while at large sizes (several minutes for the biggest prints).' : '';
+  $('resHint').textContent = `${z.W} × ${z.H} pixels.${slow}`;
   $('btnBmp').hidden = inArtifact();
 }
 async function saveBlob(blob, name) {
@@ -566,14 +580,14 @@ async function saveBlob(blob, name) {
   return 'Saved ' + name;
 }
 async function doSave(kind) {
-  const k = +$('selRes').value, [nw, nh] = dims(), prog = S.prog, msg = $('saveMsg');
+  const z = saveSize(), k = z.k, prog = S.prog, msg = $('saveMsg');
   const b1 = $('btnPng'), b2 = $('btnBmp'); b1.disabled = b2.disabled = true;
   try {
     let res;
     if (k === 1 && S.res && S.res.sn === 1 && !pool.cur) res = S.res;
     else {
       msg.textContent = 'Painting at full size… 0%';
-      res = await savePool.run(prog, runParams(prog, S.P), nw * k, nh * k, 1, (m, f) => { msg.textContent = `Painting at full size… ${Math.floor(f * 100)}%`; });
+      res = await savePool.run(prog, runParams(prog, S.P), z.W, z.H, 1, (m, f) => { msg.textContent = `Painting at full size… ${Math.floor(f * 100)}%`; });
     }
     let lut = prog.kind === 'rgb' ? null : buildLUT(prog, S.P, S.col);
     if (S.smooth) {

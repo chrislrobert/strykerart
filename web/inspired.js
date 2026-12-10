@@ -510,6 +510,16 @@ function buildPanel() {
       <option value="3840x2160" selected>3840 × 2160 (4K screen)</option>
       <option value="1290x2796">1290 × 2796 (phone wallpaper)</option>
       <option value="view">Same shape as the canvas, 2×</option>
+      <optgroup label="Fracture prints, 300 dpi">
+        <option value="4320x3240">Medium 14.4 × 10.8 in, landscape (4320 × 3240)</option>
+        <option value="3240x4320">Medium 10.8 × 14.4 in, portrait (3240 × 4320)</option>
+        <option value="3300x3300">Medium square 11 × 11 in (3300 × 3300)</option>
+        ${window.STUDIO && window.STUDIO.TOUCH && Math.min(screen.width, screen.height) < 600 ? '' : `<option value="6240x4680">Large 20.8 × 15.6 in, landscape (6240 × 4680)</option>
+        <option value="4680x6240">Large 15.6 × 20.8 in, portrait (4680 × 6240)</option>
+        <option value="6900x6900">Large square 23 × 23 in (6900 × 6900)</option>
+        <option value="8640x6480">Extra large 28.8 × 21.6 in, landscape (8640 × 6480)</option>
+        <option value="6480x8640">Extra large 21.6 × 28.8 in, portrait (6480 × 8640)</option>`}
+      </optgroup>
     </select></label>
     <div class="row wrap"><button class="btn primary" type="button" id="lSave">Save PNG</button></div>
     <p class="hint" id="lMsg" role="status">Saves this exact moment, with every pixel super-sampled 9 times.</p></section>`;
