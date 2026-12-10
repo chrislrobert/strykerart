@@ -3,8 +3,8 @@
 Tim Stryker's computer art, 1993–1995, running again in the browser from his own code,
 plus a "Stryker-inspired" studio that imagines what he might make with today's tools.
 
-**[Open the studio](docs/index.html)**: a single self-contained page. Download it and
-double-click it, or publish the `docs/` folder with GitHub Pages.
+**[Open the studio](https://chrislrobert.github.io/strykerart/)** in your browser. It is one
+self-contained page, so you can also download [docs/index.html](docs/index.html) and double-click it.
 
 ## Who Tim Stryker was
 
