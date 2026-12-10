@@ -1,0 +1,5 @@
+# local build products and big validation images
+tools/build/
+validation/
+.DS_Store
+__pycache__/

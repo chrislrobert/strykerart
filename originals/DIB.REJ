@@ -1,0 +1,5 @@
+          fprintf(stdout,"x=%lf  dx=%lf  ctrdist=%lf\n",x,dx,ctrdist);
+          if (kbhit()) {
+               exit(3);
+          }
+

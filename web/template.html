@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stryker Art studio</title>
+<meta name="claude:search" content="An interactive studio that re-creates Tim Stryker's computer-generated art from 1993 to 1995, ported faithfully from his original C programs. Pick a piece from the gallery, adjust its ripples, spheres, lenses and colours, animate the palette, watch a slideshow, and save high-resolution PNG images. Dark gallery-style layout with a large canvas, a thumbnail rail and a control panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Stryker Art</h1>
+    <p id="tagline">Tim Stryker's computer art, 1993–1995, running again from his own code</p>
+  </div>
+  <div class="mode" role="group" aria-label="Which studio">
+    <button id="modeTim" class="seg" type="button" aria-pressed="true">Stryker <small>1993–95</small></button>
+    <button id="modeNew" class="seg" type="button" aria-pressed="false">Stryker-inspired <small>2026</small></button>
+  </div>
+  <nav class="topnav">
+    <button id="btnSlides" class="btn primary" type="button">Slideshow</button>
+    <button id="btnAbout" class="btn" type="button">About</button>
+  </nav>
+</header>
+
+<main class="studio" id="studio">
+  <aside class="rail" id="rail" aria-label="Gallery of pieces"></aside>
+
+  <section class="stage">
+    <div class="frame" id="frame">
+      <canvas id="view" width="1280" height="1024" aria-label="Rendered artwork"></canvas>
+      <svg id="handles" class="handles" aria-hidden="true"></svg>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+    </div>
+    <div class="caption">
+      <div class="captl">
+        <h2 id="capTitle">&nbsp;</h2>
+        <p class="meta" id="capMeta"></p>
+      </div>
+      <p class="blurb" id="capBlurb"></p>
+      <p class="fid" id="capFid"></p>
+    </div>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="Controls">
+    <div class="row wrap">
+      <button id="btnReset" class="btn" type="button" title="Back to Tim's exact settings">Tim's original</button>
+      <button id="btnSurprise" class="btn" type="button" title="A new variation">Surprise me</button>
+      <button id="btnUndo" class="btn" type="button" title="Undo last change">Undo</button>
+    </div>
+    <label class="chk smooth" title="Tim's programs took one sample per pixel, so edges are stair-stepped. This takes extra samples along edges to smooth them. Turn it off to see his exact pixels."><input type="checkbox" id="chkSmooth" checked> Smooth jagged edges</label>
+
+    <section class="grp" id="grpColour">
+      <h3>Colour</h3>
+      <div id="colourCtl"></div>
+    </section>
+
+    <div id="paramCtl"></div>
+
+    <section class="grp">
+      <h3>Picture size &amp; saving</h3>
+      <label class="fld"><span>Shape</span>
+        <select id="selShape">
+          <option value="1280x1024">5:4, as Tim made them (1280×1024)</option>
+          <option value="1280x720">16:9 widescreen</option>
+          <option value="1280x800">16:10 laptop</option>
+          <option value="1280x960">4:3</option>
+          <option value="1280x854">3:2 photo print</option>
+          <option value="1280x1280">Square</option>
+          <option value="1280x1600">Portrait 4:5</option>
+        </select>
+      </label>
+      <label class="fld"><span>Save resolution</span>
+        <select id="selRes">
+          <option value="1">1× (screen)</option>
+          <option value="2" selected>2× (large)</option>
+          <option value="3">3× (print, ~13 in at 300 dpi)</option>
+          <option value="4">4× (big print)</option>
+          <option value="6" class="big">6× (poster)</option>
+        </select>
+      </label>
+      <p class="hint" id="resHint"></p>
+      <div class="row wrap">
+        <button id="btnPng" class="btn primary" type="button">Save PNG</button>
+        <button id="btnBmp" class="btn" type="button" title="A Windows BMP, the format Tim's programs wrote">Save BMP</button>
+      </div>
+      <p class="hint" id="saveMsg" role="status"></p>
+    </section>
+  </aside>
+</main>
+
+<main class="studio lab" id="lab" hidden>
+  <aside class="rail" id="labRail" aria-label="Stryker-inspired pieces"></aside>
+  <section class="stage">
+    <div class="frame lframe" id="labFrame">
+      <canvas id="gl" aria-label="Live artwork"></canvas>
+      <p class="labhint" id="labHint"></p>
+      <div class="cinecap"><h2 id="cineTitle"></h2><p id="cineMeta"></p></div>
+      <div class="cinectl showctl" id="cineCtl">
+        <button class="btn" type="button" id="cinePrev">Previous</button>
+        <button class="btn" type="button" id="cinePause">Pause</button>
+        <button class="btn" type="button" id="cineNext">Next</button>
+        <button class="btn" type="button" id="cineExit">Close</button>
+      </div>
+    </div>
+    <div class="caption">
+      <div class="captl">
+        <h2 id="labTitle">&nbsp;</h2>
+        <p class="meta" id="labMeta"></p>
+      </div>
+      <p class="blurb" id="labBlurb"></p>
+    </div>
+  </section>
+  <aside class="panel" id="labPanel" aria-label="Controls"></aside>
+</main>
+
+<div class="modal" id="about" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aboutH">
+    <button class="x btn" type="button" data-close>Close</button>
+    <h2 id="aboutH">About these pictures</h2>
+    <p>Tim Stryker (1954–1996) studied physics at Brown, wrote games such as <i>Flash Attack</i> and the arcade game <i>Aztarac</i>, and in 1985 founded Galacticomm, whose Major BBS ran thousands of bulletin-board systems. After stepping back from the company he turned to art. Between 1993 and 1995 he wrote a family of small C programs, each one a different "recipe", and tuned them by hand to produce pictures he published as <i>Stryker Art</i>, in signed, numbered editions of 150 prints.</p>
+    <p>Every program follows the same plan. A few invisible "sources" send out ripples like stones dropped in a pond. Where the ripples add up, a number is computed for every pixel, and that number picks a colour from a hand-built palette of 216 shades. Later programs bend the ripples through glass spheres, stretch them over a plane toward a horizon, and finally trace rays through glowing three-dimensional shells.</p>
+    <p>This studio is a line-by-line translation of Tim's 33 surviving programs into JavaScript. It even reproduces the random-number generator of the Borland compiler he used, so the speckles fall where his did. Each of his surviving image files was checked pixel by pixel against this version; the badge under each picture says how closely it matches. The names of the pieces were added for this edition; Tim knew them by their file names, which are shown beside each title.</p>
+    <p>Every setting he tuned by hand is a control here, and "Tim's original" always returns to his exact values. Drag the little circles on the picture to move spheres and ripple sources, try "Surprise me", or press "Animate colours" to cycle the palette the way his "animatable" versions were meant to be shown.</p>
+    <h3>Stryker-inspired, 2026</h3>
+    <p>The second studio asks what Tim might build today. He was a physicist who made arcade games and an online world before most people had a modem; in 2026 he would surely want his pictures to move, to catch the light, and to answer the person looking at them. Each piece there grows from one of his programs and uses his ripple sources and his palettes, but runs live on the graphics chip: waves travel, sources wander, spheres become ray-traced glass, the lace spheres turn in real 3-D, the fractal coastline is an endless dive, and the tunnel and the golden net become flights. Click to drop stones into the ripples, drag the orbs, steer the flights, or press Evolve to let nine variations breed and pick the one you like, the way Tim tuned his recipes by hand. These pieces are new work in his spirit, not his own.</p>
+  </div>
+</div>
+
+<div class="show" id="show" hidden>
+  <canvas id="showCv" width="1280" height="1024"></canvas>
+  <div class="showcap" id="showCap"><h2 id="showTitle"></h2><p id="showMeta"></p></div>
+  <div class="showctl">
+    <button class="btn" type="button" id="showPrev">Previous</button>
+    <button class="btn" type="button" id="showSmooth" title="Smooth the jagged edges by taking extra samples along them">Smooth edges: on</button>
+    <button class="btn" type="button" id="showRes" title="Switch between your screen's full sharpness and Tim's original 1280 × 1024">Screen sharpness</button>
+    <button class="btn" type="button" id="showPause">Pause</button>
+    <button class="btn" type="button" id="showNext">Next</button>
+    <button class="btn" type="button" id="showExit">Close</button>
+  </div>
+  <p class="showwait" id="showWait">Painting…</p>
+</div>
+
+<script id="core">
+/*__CORE__*/
+</script>
+<script type="text/js-worker" id="wbody">
+/*__WORKER__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+<script>
+/*__LAB__*/
+</script>
+</body>
+</html>
