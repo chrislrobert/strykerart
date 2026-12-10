@@ -125,3 +125,4 @@ body.m2026 .seg[aria-pressed=true]{background:linear-gradient(100deg,#d9a44a,#e2
 }
 @media (max-width:600px){.top{flex-wrap:wrap}.brand h1{font-size:26px}.caption h2{font-size:23px}}
 @media (prefers-reduced-motion:reduce){#showCv,.showcap{transition:none}}
+.sheet a{color:var(--acc);text-underline-offset:2px}.sheet a:hover{color:#e7b65e}

@@ -136,6 +136,7 @@ body.m2026 .seg[aria-pressed=true]{background:linear-gradient(100deg,#d9a44a,#e2
 }
 @media (max-width:600px){.top{flex-wrap:wrap}.brand h1{font-size:26px}.caption h2{font-size:23px}}
 @media (prefers-reduced-motion:reduce){#showCv,.showcap{transition:none}}
+.sheet a{color:var(--acc);text-underline-offset:2px}.sheet a:hover{color:#e7b65e}
 
 </style>
 </head>
@@ -250,7 +251,7 @@ body.m2026 .seg[aria-pressed=true]{background:linear-gradient(100deg,#d9a44a,#e2
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aboutH">
     <button class="x btn" type="button" data-close>Close</button>
     <h2 id="aboutH">About these pictures</h2>
-    <p>Tim Stryker (1954–1996) studied physics at Brown, wrote games such as <i>Flash Attack</i> and the arcade game <i>Aztarac</i>, and in 1985 founded Galacticomm, whose Major BBS ran thousands of bulletin-board systems. After stepping back from the company he turned to art. Between 1993 and 1995 he wrote a family of small C programs, each one a different "recipe", and tuned them by hand to produce pictures he published as <i>Stryker Art</i>, in signed, numbered editions of 150 prints.</p>
+    <p><a href="https://en.wikipedia.org/wiki/Tim_Stryker" target="_blank" rel="noopener">Tim Stryker</a> (1954–1996) studied physics at Brown, wrote games such as <i>Flash Attack</i> and the arcade game <i>Aztarac</i>, and in 1985 founded <a href="https://en.wikipedia.org/wiki/The_Major_BBS" target="_blank" rel="noopener">Galacticomm</a>, whose <a href="https://en.wikipedia.org/wiki/The_Major_BBS" target="_blank" rel="noopener">Major BBS</a> ran thousands of bulletin-board systems. After stepping back from the company he turned to art. Between 1993 and 1995 he wrote a family of small C programs, each one a different "recipe", and tuned them by hand to produce pictures he published as <i>Stryker Art</i>, in signed, numbered editions of 150 prints.</p>
     <p>Every program follows the same plan. A few invisible "sources" send out ripples like stones dropped in a pond. Where the ripples add up, a number is computed for every pixel, and that number picks a colour from a hand-built palette of 216 shades. Later programs bend the ripples through glass spheres, stretch them over a plane toward a horizon, and finally trace rays through glowing three-dimensional shells.</p>
     <p>This studio is a line-by-line translation of Tim's 33 surviving programs into JavaScript. It even reproduces the random-number generator of the Borland compiler he used, so the speckles fall where his did. Each of his surviving image files was checked pixel by pixel against this version; the badge under each picture says how closely it matches. The names of the pieces were added for this edition; Tim knew them by their file names, which are shown beside each title.</p>
     <p>Every setting he tuned by hand is a control here, and "Tim's original" always returns to his exact values. Drag the little circles on the picture to move spheres and ripple sources, try "Surprise me", or press "Animate colours" to cycle the palette the way his "animatable" versions were meant to be shown.</p>

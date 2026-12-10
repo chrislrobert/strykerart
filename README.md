@@ -1,6 +1,6 @@
 # Stryker Art
 
-Tim Stryker's computer art, 1993–1995, running again in the browser from his own code,
+[Tim Stryker](https://en.wikipedia.org/wiki/Tim_Stryker)'s computer art, 1993–1995, running again in the browser from his own code,
 plus a "Stryker-inspired" studio that imagines what he might make with today's tools.
 
 **[Open the studio](https://chrislrobert.github.io/strykerart/)** in your browser. It is one
@@ -8,8 +8,8 @@ self-contained page, so you can also download [docs/index.html](docs/index.html)
 
 ## Who Tim Stryker was
 
-Tim Stryker (1954–1996) studied physics at Brown, co-wrote the game *Flash Attack* and the
-arcade game *Aztarac*, and in 1985 founded Galacticomm, whose Major BBS ran thousands of
+[Tim Stryker](https://en.wikipedia.org/wiki/Tim_Stryker) (1954–1996) studied physics at Brown, co-wrote the game *Flash Attack* and the
+arcade game *Aztarac*, and in 1985 founded [Galacticomm](https://en.wikipedia.org/wiki/The_Major_BBS), whose [Major BBS](https://en.wikipedia.org/wiki/The_Major_BBS) ran thousands of
 bulletin-board systems. After stepping back from the company he turned to art. Between 1993
 and 1995 he wrote a family of small C programs, each a different "recipe" of ripples, spheres,
 lenses, perspective planes, fractals and ray-traced shells, and tuned them by hand to produce
